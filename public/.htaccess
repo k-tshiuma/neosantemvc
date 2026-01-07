@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # IMPORTANT: Set the base for rewrites to match your subdirectory
+    RewriteBase /neosantemvc/
+    
+    # Don't rewrite requests for actual files (CSS, JS, images, etc.)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Route everything else to index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Security: Prevent directory listing
+Options -Indexes
+
+# Allow following symbolic links (required for RewriteRule)
+Options +FollowSymLinks
